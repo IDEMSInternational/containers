@@ -23,6 +23,9 @@ $CFG->dboptions = array(
 // Full web address e.g. 'https://moodle.example.com'. Do not include a trailing slash.
 $CFG->wwwroot   = $_ENV['MOODLE_WWW_ROOT'];
 $CFG->dataroot  = '/var/www/moodledata';
+if ($_ENV['MOODLE_LOCAL_CACHE_DIR']) {
+    $CFG->localcachedir  = $_ENV['MOODLE_LOCAL_CACHE_DIR'];
+}
 $CFG->routerconfigured = false;
 $CFG->directorypermissions = 02777;
 $CFG->reverseproxy = filter_var($_ENV['MOODLE_REVERSE_PROXY'], FILTER_VALIDATE_BOOL, false);

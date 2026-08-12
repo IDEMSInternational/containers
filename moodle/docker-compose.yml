@@ -37,6 +37,7 @@ services:
       MOODLE_DB_USER: postgres
       MOODLE_DB_NAME: postgres
       MOODLE_DB_PASS: pgpassword
+      MOODLE_LOCAL_CACHE_DIR: /opt/idems/cache
       MOODLE_REDIS_DB: 1
       MOODLE_REDIS_HOST: valkey
       MOODLE_REDIS_PORT: 6379
