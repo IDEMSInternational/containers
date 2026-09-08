@@ -85,7 +85,7 @@ services:
       - valkey:/data
 
   maxima:
-    image: mathinstitut/goemaxima:2026062900-latest
+    image: mathinstitut/goemaxima:2026080600-latest
     restart: unless-stopped
 
   mail:
