@@ -38,6 +38,10 @@ if ($_ENV['MOODLE_SESSION_HANDLER'] == 'redis') {
     $CFG->session_redis_database = filter_var($_ENV['MOODLE_REDIS_DB'], FILTER_VALIDATE_INT, ['default' => 1]);
 }
 
+if ($_ENV['MOODLE_TOOL_GENERATOR_USERS_PASSWORD']) {
+    $CFG->tool_generator_users_password = $_ENV['MOODLE_TOOL_GENERATOR_USERS_PASSWORD'];
+}
+
 require_once(__DIR__ . '/lib/setup.php'); // Do not edit
 
 // There is no php closing tag in this file,
