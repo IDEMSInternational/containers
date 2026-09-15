@@ -1,5 +1,5 @@
 FROM php:8.3-fpm-bookworm AS builder
-ARG MOODLE_VERSION=4.5.12
+ARG MOODLE_VERSION=4.5.14
 RUN apt-get update
 RUN apt-get install -y --no-install-recommends \
       curl \
@@ -25,8 +25,10 @@ RUN docker-php-ext-install -j$(nproc) \
 RUN pecl channel-update pecl.php.net
 RUN yes '' | pecl install redis yaml
 RUN docker-php-ext-enable redis.so yaml.so
-RUN git clone --depth 1 --branch v${MOODLE_VERSION} https://github.com/moodle/moodle.git /opt/idems/moodle \
-    && rm -rf /opt/idems/moodle/.git
+RUN git clone --depth 1 --branch v${MOODLE_VERSION} https://github.com/moodle/moodle.git /opt/idems/moodle
+COPY cookiesamesite.patch /staging/
+RUN git -C /opt/idems/moodle apply /staging/cookiesamesite.patch
+RUN rm -rf /opt/idems/moodle/.git
 COPY plugins.* /staging/
 RUN /staging/plugins.sh
 COPY config.php /opt/idems/moodle/config.php

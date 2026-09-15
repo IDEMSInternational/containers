@@ -42,6 +42,10 @@ if ($_ENV['MOODLE_TOOL_GENERATOR_USERS_PASSWORD']) {
     $CFG->tool_generator_users_password = $_ENV['MOODLE_TOOL_GENERATOR_USERS_PASSWORD'];
 }
 
+if (in_array($_ENV['MOODLE_COOKIE_SAME_SITE'], ['Lax', 'None'], true)) {
+    $CFG->cookiesamesite = $_ENV['MOODLE_COOKIE_SAME_SITE'];
+}
+
 require_once(__DIR__ . '/lib/setup.php'); // Do not edit
 
 // There is no php closing tag in this file,

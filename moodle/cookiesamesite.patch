@@ -1,0 +1,13 @@
+diff --git a/lib/classes/session/manager.php b/lib/classes/session/manager.php
+index a217634bf34..2ecde028a8f 100644
+--- a/lib/classes/session/manager.php
++++ b/lib/classes/session/manager.php
+@@ -391,7 +391,7 @@ class manager {
+             // Moodle Mobile app for Android requires SameSite=None to allow embedding content such as H5P and SCORM.
+             $sessionoptions['samesite'] = 'None';
+         } else {
+-            $sessionoptions['samesite'] = 'Lax';
++            $sessionoptions['samesite'] = $CFG->cookiesamesite ?? 'Lax';
+         }
+ 
+         session_set_cookie_params($sessionoptions);
