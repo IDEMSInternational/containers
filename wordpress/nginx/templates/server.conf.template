@@ -1,0 +1,29 @@
+server {
+    listen              443 ssl;
+    ssl_certificate     /etc/letsencrypt/live/${SERVER_NAME}/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/${SERVER_NAME}/privkey.pem;
+    server_name         ${SERVER_NAME};
+    root                /var/www/html;
+    index               index.html index.htm index.php;
+    add_header          Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+    client_max_body_size 128m;
+
+    location / {
+        try_files $uri $uri/ /index.php$is_args$args;
+    }
+
+    location = /xmlrpc.php {
+        deny all;
+        access_log off;
+        log_not_found off;
+        return 403;
+    }
+
+    location ~ \.php$ {
+        fastcgi_buffers 256 4k;
+        fastcgi_split_path_info ^(.+\.php)(/.+)$;
+        fastcgi_pass            wordpress:9000;
+        fastcgi_index           index.php;
+        include                 fastcgi.conf;
+    }
+}
