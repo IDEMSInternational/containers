@@ -1,5 +1,5 @@
 FROM php:8.3-fpm-bookworm AS builder
-ARG MOODLE_VERSION=4.5.14
+ARG MOODLE_VERSION=4.5.15
 RUN apt-get update
 RUN apt-get install -y --no-install-recommends \
       curl \
