@@ -9,3 +9,4 @@ https://github.com/moodleou/moodle-report_editdates/archive/96fc7e855ad3ca7b0652
 https://github.com/trampgeek/moodle-qtype_coderunner/archive/refs/tags/v5.9.2.tar.gz 5078b1c945a4c4fc29dc18b9bc06109582d63cdc71c38b9a22393d36b57303af question/type/coderunner
 https://github.com/trampgeek/moodle-qbehaviour_adaptive_adapted_for_coderunner/archive/refs/tags/v1.4.5.tar.gz 0325c032a47aaadb2095a141c7aeb114ffe4849303b2f03c887a64c023fe80ba question/behaviour/adaptive_adapted_for_coderunner
 https://github.com/maths/moodle-qbank_importasversion/archive/refs/tags/v1.5.1.tar.gz dd05ff8d9a9e8217b5fc9869c993308127f273d540fe93c62bfbd7219460798e question/bank/importasversion
+https://github.com/moodle-an-hochschulen/moodle-local_bulkenrol/archive/refs/tags/v4.5-r4.tar.gz f3a2a099e4294a4ee336b3762a297a76815674c85809e97b9a7595f752300d80 local/bulkenrol
