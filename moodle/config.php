@@ -46,6 +46,10 @@ if (in_array($_ENV['MOODLE_COOKIE_SAME_SITE'], ['Lax', 'None'], true)) {
     $CFG->cookiesamesite = $_ENV['MOODLE_COOKIE_SAME_SITE'];
 }
 
+$CFG->disableupdateautodeploy = filter_var($_ENV['MOODLE_DISABLE_UPDATE_AUTODEPLOY'], FILTER_VALIDATE_BOOL, false);
+$CFG->disableupdatenotifications = filter_var($_ENV['MOODLE_DISABLE_UPDATE_NOTIFICATIONS'], FILTER_VALIDATE_BOOL, false);
+$CFG->uninstallclionly = filter_var($_ENV['MOODLE_UNINSTALL_CLI_ONLY'], FILTER_VALIDATE_BOOL, false);
+
 require_once(__DIR__ . '/lib/setup.php'); // Do not edit
 
 // There is no php closing tag in this file,

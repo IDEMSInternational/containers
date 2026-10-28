@@ -32,17 +32,19 @@ services:
       MOODLE_FULL_NAME: Example Moodle site
       MOODLE_SHORT_NAME: example
       MOODLE_SUPPORT_EMAIL: support@example.com
-      MOODLE_DB_TYPE: pgsql
       MOODLE_DB_HOST: db
       MOODLE_DB_USER: postgres
       MOODLE_DB_NAME: postgres
       MOODLE_DB_PASS: pgpassword
+      MOODLE_DISABLE_UPDATE_AUTODEPLOY: "true"
+      MOODLE_DISABLE_UPDATE_NOTIFICATIONS: "true"
       MOODLE_COOKIE_SAME_SITE: Lax
       MOODLE_LOCAL_CACHE_DIR: /opt/idems/cache
       MOODLE_REDIS_DB: 1
       MOODLE_REDIS_HOST: valkey
       MOODLE_REDIS_PORT: 6379
       MOODLE_SESSION_HANDLER: redis
+      MOODLE_UNINSTALL_CLI_ONLY: "true"
       MOODLE_WWW_ROOT: https://localhost
     volumes:
       - moodle_base:/var/www/html
