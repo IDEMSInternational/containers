@@ -1,4 +1,4 @@
-FROM wordpress:7.1.3-php8.5-fpm-alpine
+FROM wordpress:7.1.5-php8.5-fpm-alpine
 RUN set -ex; \
 	  apk add --no-cache --virtual .build-deps $PHPIZE_DEPS; \
     pecl install redis; \

@@ -20,10 +20,11 @@ services:
 
   wordpress:
     build: .
-    image: idems/wordpress:7.1.3-php8.5-fpm-alpine-1
+    image: idems/wordpress:7.1.5-php8.5-fpm-alpine-1
     restart: unless-stopped
     environment:
       FPM_PM_MAX_CHILDREN: "8"
+      PHP_MEMORY_LIMIT: "256M"
       PHP_POST_MAX_SIZE: "128M"
       PHP_UPLOAD_MAX_FILESIZE: "128M"
       WORDPRESS_DB_HOST: db
